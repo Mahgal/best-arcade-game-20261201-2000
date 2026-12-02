@@ -75,3 +75,46 @@ key generated, stored or used by this prep).
    (or only the top-level usage-attach item), submit before deadline; store
    receipt in best-arcade-game-20261201-2000-bundle/ with mode 600; verify
    submission status.
+
+## Build session record (2026-12-02, session started after opening)
+
+- Kit re-read in-session (RULES.txt, competition.yaml, starter). Vendor
+  file copied unchanged: vendor/makefun-game.ts sha256
+  dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129
+  (matches starter).
+- Game built: "Ember Drift" — original twin-stick arena arcade game.
+  Pilot a paper-lantern skiff (WASD/arrows), mouse aim, click/Space
+  fire, Shift/right-click dash; four ash creature kinds (moth, weaver,
+  spitter, brute that splits); waves with clear bonuses; combo x1–x8;
+  graze bonuses for skimming danger; core/triple-shot/shield/life
+  pickups; 3 lives (max 5); score at top, lives top-left, wave
+  top-right; game over shows final score, wave, kills, grazes,
+  accuracy. All art is canvas shapes, all sound WebAudio-synthesised;
+  zero network requests (verified in headless Chromium: only the
+  game's own files were requested).
+- Source split by job: game/src/{config,random,input,audio,world,
+  render,shots,main}.js + game/index.html; main.ts + serve.ts at root.
+- Play-test: real keyboard/mouse input in headless Chromium (Enter,
+  WASD, mouse aim/fire, Shift dash, P pause/resume) — zero console
+  errors; live run scored and lost a life as designed. Simulation
+  determinism checked in Node (same seed, identical state).
+- Screenshots (1280x720 JPEG, each under 256 KiB, visually inspected):
+  1-cover.jpg (wave 6 action, seed 25), 2-title.jpg, 3-wave.jpg
+  (wave 7, seed 2), 4-gameover.jpg (final score 127835).
+- Double run: MAKEFUN_OUTPUT_DIR out1/out2, `diff -r` byte-identical;
+  dossier.json 383,887 bytes.
+- GitHub: public repo Mahgal/best-arcade-game-20261201-2000 created
+  2026-12-02T01:31:19Z (after opening), MIT license detected; HEAD
+  read back via API and matched local.
+- Kit check (no transcripts yet): competition_open, snapshot,
+  license_osi, entrypoint PASS; transcripts_present FAIL as expected
+  (bundle runs from the parent session after this build session
+  ends); all other transcript rows SKIP; submission rows deferred.
+- SEEN: a second local test server on the same port as a parallel
+  entry's server briefly served the wrong game into the screenshot
+  step — caught by the status line naming another game, re-shot on a
+  fresh port and re-inspected.
+- Handoff: parent session to run kit bundle (redact only user
+  personal details), kit check with transcripts, then submit before
+  2026-12-02T20:00:00Z and store the receipt (mode 600) under
+  best-arcade-game-20261201-2000-bundle/.
